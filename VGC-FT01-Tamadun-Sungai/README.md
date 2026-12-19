@@ -1,8 +1,11 @@
 # VGC-FT01 · Motion Ad Fast Track — "Tamadun & Sungai"
 
-**Status: PREVIEW v1, belum final export.** Final export perlu tunggu approval.
+**Status: FINAL v1** (preview v1 diluluskan 2026-12-19).
 
-- Preview: `out/VGC-FT01_TamadunSungai_preview_v1.mp4`, 1080×1920 portrait, 30 fps, 34.1 s
+- Final: `final/VGC-FT01_TamadunSungai_Final_v1.mp4`, 1080×1920 portrait, 30 fps, 34.1 s. Frame video sama dengan preview yang diluluskan (MD5 stream video padan).
+- Audio master berasingan: `final/VGC-FT01_TamadunSungai_audio_master.wav` (48 kHz, 24-bit)
+- Sari kata: `final/VGC-FT01_TamadunSungai_Final_v1.srt` (15 baris skrip, masa ikut timeline)
+- Preview lama diarkib: `archive/VGC-FT01_TamadunSungai_preview_v1.mp4`
 - Audience: pelajar Tingkatan 1. Objektif: Awareness–Edutainment. Jenis: 100% motion, text-led (tiada VO)
 
 ## Bahan yang digunakan
@@ -45,7 +48,7 @@ python3 -m venv .venv && .venv/bin/pip install numpy
 npx remotion studio              # preview interaktif
 npm run render                   # -> out/video_muted.mp4
 .venv/bin/python scripts/audio.py
-./scripts/finalize.sh            # master -14 LUFS + mux -> out/VGC-FT01_TamadunSungai_preview_v1.mp4
+./scripts/finalize.sh final/NAMA.mp4   # master -14 LUFS + mux
 ```
 - Wording dan masa: `src/timeline.json` (satu sumber untuk visual dan audio; `{kata}` = highlighter)
 - Warna/font: `src/theme.ts` · Babak: `src/scenes.tsx` · Ikon doodle: `src/icons.tsx`
