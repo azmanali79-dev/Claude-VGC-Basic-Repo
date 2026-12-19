@@ -1,7 +1,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {C, F} from './theme';
-import {Q, k, pop, vis, shake, punch, draw, OUT, INOUT, BACK, Star} from './lib';
+import {Q, LINE, k, pop, vis, shake, punch, draw, OUT, INOUT, BACK, Star} from './lib';
 import {Tap, Calendar, DizzyFace, Drop, Shower, Pot, Pyramid, Palm, Ziggurat, Brick, Pagoda, Fish, Boat, Sprout} from './icons';
 
 const Full: React.FC<{children: React.ReactNode}> = ({children}) => (
@@ -13,8 +13,9 @@ const inkS = {stroke: C.ink, strokeWidth: 7, strokeLinecap: 'round' as const, st
 // ───────────────── A · HOOK (baris 1–2) ─────────────────
 export const SceneHook: React.FC = () => {
   const f = useCurrentFrame();
-  const g1 = k(f, 77, 81, 1, 0);
-  const g1s = k(f, 77, 81, 1, 0.85);
+  const L2 = LINE(2).start;
+  const g1 = k(f, L2 - 3, L2 + 1, 1, 0);
+  const g1s = k(f, L2 - 3, L2 + 1, 1, 0.85);
   const drop = (at: number) => {
     const t = k(f, at, at + 13, 0, 1, (x) => x * x);
     return f >= at && f < at + 14 ? <Drop x={480} y={610 + t * 170} s={0.9} /> : null;
@@ -32,7 +33,7 @@ export const SceneHook: React.FC = () => {
   return (
     <>
       <Full>
-        {f < 82 && (
+        {f < L2 + 2 && (
           <g opacity={g1} transform={sc(540, 640, g1s)}>
             <g transform={`translate(${40 + xs.x},${300 + xs.y}) scale(1.6)`}>
               <g transform={sc(150, 100, k(f, 0, 8, 0.88, 1, BACK))}><Tap /></g>
@@ -56,7 +57,7 @@ export const SceneHook: React.FC = () => {
             </g>
           </g>
         )}
-        {f >= 80 && (
+        {f >= L2 && (
           <g transform={`translate(${sh2.x},${sh2.y})`}>
             {tile(290, Q.tileMandi, <Shower />)}
             {tile(790, Q.tileMasak, <Pot />)}
@@ -133,7 +134,7 @@ export const SceneMap: React.FC<{off: number}> = ({off}) => {
   const f = useCurrentFrame();
   const L = (c: string) => Q[c] - off;
   const four = L('four'), fOut = L('fourOut'), per = L('perasan'), lem = L('lembah');
-  const l9 = 472 - off;
+  const l9 = LINE(9).start - off;
   const mv = k(f, fOut, fOut + 12, 0, 1, INOUT);
   const cx = 540, cy = 640 + (360 - 640) * mv, cs = (1.12 + (0.8 - 1.12) * mv) * k(f, 0, 7, 0.9, 1, BACK) * punch(f, four, 0.1);
   const csh = shake(f, four, 12);
@@ -217,7 +218,7 @@ export const SceneMap: React.FC<{off: number}> = ({off}) => {
 export const SceneBenefit: React.FC<{off: number}> = ({off}) => {
   const f = useCurrentFrame();
   const a = Q.chipAir - off, fi = Q.fish - off, bo = Q.boat - off;
-  const l11 = 616 - off, l12 = 664 - off;
+  const l11 = LINE(11).start - off, l12 = LINE(12).start - off;
   const riverPath = 'M-40,700 C200,630 360,770 540,700 S880,630 1120,700';
   const d1 = k(f, l11, l11 + 5, 1, 0.4), d2 = k(f, l12, l12 + 5, 1, 0.4);
   const jt = k(f, fi, fi + 14, 0, 1, OUT);

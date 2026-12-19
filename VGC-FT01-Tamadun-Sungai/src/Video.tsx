@@ -12,7 +12,7 @@ import {Scene} from './lib';
 // Baris yang teksnya sudah dipaparkan oleh grafik (elak dua teks bersaing)
 const HIDE_CAPTION = new Set([5, 6, 7, 8, 15]);
 // Highlighter baris 9 ditunda ke slam "lembah sungai"
-const HL_AT: Record<number, number> = {9: Q.lembah - 472};
+const HL_AT: Record<number, number> = {9: Q.lembah - LINE(9).start};
 const WIPE_OVERLAP = 11;
 
 export const Video: React.FC = () => {
@@ -23,14 +23,15 @@ export const Video: React.FC = () => {
     ).then(() => continueRender(handle));
   }, [handle]);
 
+  const st = (n: number) => LINE(n).start;
   const S = [
-    {from: 0, to: 136, el: <SceneHook />, enter: 'cut', exitPush: true},
-    {from: 136, to: 208, el: <SceneDry off={136} />, enter: 'zoom'},
-    {from: 208, to: 544 + WIPE_OVERLAP, el: <SceneMap off={208} />, enter: 'cut'},
-    {from: 544, to: 728, el: <SceneBenefit off={544} />, enter: 'wave', exitPush: true},
-    {from: 728, to: 816 + WIPE_OVERLAP, el: <SceneNile off={728} />, enter: 'zoom'},
-    {from: 816, to: 880, el: <SceneTake off={816} />, enter: 'wave'},
-    {from: 880, to: T.total, el: <SceneQuiz off={880} />, enter: 'cut'},
+    {from: 0, to: st(3), el: <SceneHook />, enter: 'cut', exitPush: true},
+    {from: st(3), to: st(4), el: <SceneDry off={st(3)} />, enter: 'zoom'},
+    {from: st(4), to: st(10) + WIPE_OVERLAP, el: <SceneMap off={st(4)} />, enter: 'cut'},
+    {from: st(10), to: st(13), el: <SceneBenefit off={st(10)} />, enter: 'wave', exitPush: true},
+    {from: st(13), to: st(14) + WIPE_OVERLAP, el: <SceneNile off={st(13)} />, enter: 'zoom'},
+    {from: st(14), to: st(15), el: <SceneTake off={st(14)} />, enter: 'wave'},
+    {from: st(15), to: T.total, el: <SceneQuiz off={st(15)} />, enter: 'cut'},
   ] as const;
 
   return (
@@ -45,7 +46,7 @@ export const Video: React.FC = () => {
       ))}
       {T.lines.filter((l) => !HIDE_CAPTION.has(l.id)).map((l, i) => (
         <Sequence key={l.id} from={l.start} durationInFrames={lineEnd(l.id) - l.start}>
-          <Caption text={l.text} dur={lineEnd(l.id) - l.start} variant={i} hlAt={HL_AT[l.id]} />
+          <Caption text={l.text} dur={lineEnd(l.id) - l.start} variant={i} hlAt={HL_AT[l.id]} wf={l.wf} />
         </Sequence>
       ))}
       <Sequence from={0}><Flash at={Q.lembah} amp={0.35} /></Sequence>

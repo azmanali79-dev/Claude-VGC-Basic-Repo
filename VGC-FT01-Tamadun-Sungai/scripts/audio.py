@@ -3,7 +3,7 @@
 Output: audio/music.wav, audio/sfx.wav, audio/mix_premaster.wav (48 kHz stereo, float -> 24-bit).
 Master loudness (-14 LUFS, <= -1.5 dBTP) dibuat oleh scripts/finalize.sh dengan ffmpeg loudnorm 2 laluan.
 """
-import json, os, wave
+import json, os, subprocess, wave
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -14,6 +14,7 @@ DUR = T['total'] / FPS
 N = int(DUR * SR)
 BEAT = 60 / T['bpm']           # 0.5333 s = 16 frame
 Q = {k: v / FPS for k, v in T['cues'].items()}
+LS = {l['id']: l['start'] for l in T['lines']}
 rng = np.random.default_rng(7)
 
 def fr(f):
@@ -143,11 +144,11 @@ nbars = int(np.ceil(DUR / bar))
 
 def section(t):
     f = t * FPS
-    if f < 208: return 'intro'
-    if 464 <= f < 500: return 'stop'
-    if f < 728: return 'groove'
-    if f < 816: return 'soft'
-    if f < 880: return 'groove'
+    if f < LS[4]: return 'intro'
+    if T['cues']['beatStop'] <= f < T['cues']['lembah']: return 'stop'
+    if f < LS[13]: return 'groove'
+    if f < LS[14]: return 'soft'
+    if f < LS[15]: return 'groove'
     return 'quiz'
 
 ARP = [0, 1, 2, 1, 0, 2, 1, 2]  # 8th notes
@@ -173,7 +174,7 @@ for b in range(nbars):
             if s8 % 2 == 0: add(mus, bass(ROOT_N[c] + (12 if s8 == 6 else 0)), t, 0.35)
         if sec == 'soft' and s8 % 2 == 1:
             add(drums, hat(0.04), t, 0.07, pan=0.35)
-        if sec == 'intro' and t * FPS >= 80 and s8 % 2 == 1:
+        if sec == 'intro' and t * FPS >= LS[2] and s8 % 2 == 1:
             add(drums, hat(0.04), t, 0.07, pan=0.35)
         if sec == 'quiz' and s8 % 2 == 0:
             add(drums, wood(900 if s8 % 4 == 0 else 700), t, 0.12, pan=-0.2)
@@ -210,8 +211,32 @@ S = [
 for name, fn, dt, g, pan in S:
     add(sfx, fn(), Q[name] + dt, g, pan)
 
-# Tiada VO dalam preview ini → muzik tidak di-duck. Jika VO ditambah: duck muzik -6 hingga -9 dB ikut envelope suara.
-mix = music * 0.8 + sfx
+# ── VO: rantaian pembersihan ringan + loudness suara ~-16 LUFS (fail asal tidak diubah) ──
+def read_wav(path):
+    w = wave.open(path); n = w.getnframes(); ch = w.getnchannels()
+    b = np.frombuffer(w.readframes(n), np.uint8).reshape(-1, ch, 3)
+    x = (b[..., 0].astype(np.int32) | (b[..., 1].astype(np.int32) << 8) | (b[..., 2].astype(np.int32) << 16))
+    return np.where(x >= 2**23, x - 2**24, x).mean(1) / 2**23
+
+vo_in = os.path.join(ROOT, T['vo']['file']); vo_out = os.path.join(ROOT, 'vo', 'vo_processed.wav')
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', vo_in, '-af',
+    'highpass=f=80,equalizer=f=245:t=q:w=1.2:g=-2,equalizer=f=3300:t=q:w=1.0:g=2.5,'
+    'acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=2,loudnorm=I=-16:TP=-3:LRA=7',
+    '-ar', str(SR), '-ac', '1', '-c:a', 'pcm_s24le', vo_out], check=True)
+v = read_wav(vo_out)
+vo = np.zeros(N); o = int(T['vo']['offset'] * SR); v = v[: N - o]; vo[o:o + len(v)] = v
+
+# ── Ducking ikut envelope suara: muzik -8 dB, SFX -3 dB semasa bercakap (attack 40 ms, release 300 ms) ──
+hop = 480
+e = np.sqrt(np.convolve(vo**2, np.ones(hop) / hop, 'same')[::hop])
+act = (20 * np.log10(e + 1e-9) > -40).astype(float)
+g = np.zeros_like(act); a_att, a_rel = np.exp(-1 / 4), np.exp(-1 / 30)
+for i in range(len(act)):
+    prev = g[i - 1] if i else 0.0
+    g[i] = (a_att if act[i] > prev else a_rel) * prev + (1 - (a_att if act[i] > prev else a_rel)) * act[i]
+g = np.interp(np.arange(N) / hop, np.arange(len(g)), g)
+duck_m = 10 ** (-8 * g / 20); duck_s = 10 ** (-3 * g / 20)
+mix = music * 0.8 * duck_m[:, None] + sfx * duck_s[:, None] + vo[:, None] * 1.0
 # fade ekor 300 ms
 fade = np.ones(N); fl = int(0.3 * SR); fade[-fl:] = np.linspace(1, 0, fl)
 mix *= fade[:, None]
@@ -229,5 +254,7 @@ os.makedirs(os.path.join(ROOT, 'audio'), exist_ok=True)
 pk = np.abs(mix).max()
 write(os.path.join(ROOT, 'audio', 'music.wav'), music * 0.8 / max(pk, 1) * 0.5)
 write(os.path.join(ROOT, 'audio', 'sfx.wav'), sfx / max(pk, 1) * 0.5)
+write(os.path.join(ROOT, 'audio', 'vo_track.wav'), np.repeat(vo[:, None], 2, 1) / pk * 0.5)
+write(os.path.join(ROOT, 'audio', 'music_ducked.wav'), music * 0.8 * duck_m[:, None] / pk * 0.5)
 write(os.path.join(ROOT, 'audio', 'mix_premaster.wav'), mix / pk * 0.5)
 print(f'durasi {DUR:.2f}s, peak sebelum normalisasi {pk:.2f}')

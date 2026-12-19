@@ -1,36 +1,323 @@
 {
-  "fps": 30,
-  "total": 1024,
-  "bpm": 112.5,
-  "note": "Satu sumber masa untuk visual (Remotion) dan audio (scripts/audio.py). Semua start dalam frame @30fps, dikuantum ke grid 8 frame (separuh beat pada 112.5 BPM).",
-  "lines": [
-    {"id": 1,  "start": 0,   "text": "Air rumah kena potong {sehari} pun, kita dah {pening}."},
-    {"id": 2,  "start": 80,  "text": "Nak mandi, nak masak, {semua susah}."},
-    {"id": 3,  "start": 136, "text": "Sekarang bayangkan, nak bina satu tamadun {tanpa air}."},
-    {"id": 4,  "start": 208, "text": "Cuba tengok {empat tamadun} awal dunia ni."},
-    {"id": 5,  "start": 272, "text": "Mesir Purba, {Sungai Nil}."},
-    {"id": 6,  "start": 320, "text": "Mesopotamia, {Sungai Tigris} dan {Sungai Euphrates}."},
-    {"id": 7,  "start": 384, "text": "Indus, {Sungai Indus}."},
-    {"id": 8,  "start": 424, "text": "Huang He, {Sungai Huang He}."},
-    {"id": 9,  "start": 472, "text": "Perasan tak? Semuanya bermula di [lembah sungai]."},
-    {"id": 10, "start": 544, "text": "Sungai bagi air untuk {minum} dan {bercucuk tanam}."},
-    {"id": 11, "start": 616, "text": "Bagi makanan, macam {ikan}."},
-    {"id": 12, "start": 664, "text": "Dan jadi laluan untuk {bergerak} dan {berdagang}."},
-    {"id": 13, "start": 728, "text": "Di Mesir pula, banjir Sungai Nil bawa {lumpur subur} untuk pertanian."},
-    {"id": 14, "start": 816, "text": "Jadi, bila nampak nama tamadun, {ingat sungainya}."},
-    {"id": 15, "start": 880, "text": "Sekarang cuba jawab: tamadun mana yang ada dua sungai?"}
-  ],
-  "cues": {
-    "drip1": 4, "drip2": 26, "tapStop": 44, "chip1hari": 50, "pening": 64,
-    "tileMandi": 84, "tileMasak": 96, "strike": 116,
-    "zoomB": 136, "pyramid": 150, "crumble": 182,
-    "four": 212, "slots": 240, "fourOut": 258,
-    "card1": 274, "card2": 322, "card3": 386, "card4": 426,
-    "beatStop": 464, "perasan": 476, "lembah": 500,
-    "wipeF": 544, "chipAir": 556, "fish": 622, "boat": 670,
-    "zoomG": 728, "flood": 744, "recede": 770, "lumpur": 778, "sprout": 794,
-    "wipeH": 816, "row1": 826, "row2": 834, "row3": 842, "row4": 850,
-    "quiz": 880, "opt1": 900, "opt2": 906, "opt3": 912, "opt4": 918,
-    "count3": 922, "count2": 944, "count1": 966, "end": 994
+ "fps": 30,
+ "total": 1548,
+ "bpm": 112.5,
+ "vo": {
+  "file": "vo/vo_48k.wav",
+  "offset": 0.1
+ },
+ "note": "v2: masa ikut VO (scripts/align_vo.py). start = frame mula baris; wf = frame perkataan relatif kepada start (anggaran ikut aksara, bukan ASR).",
+ "lines": [
+  {
+   "id": 1,
+   "start": 0,
+   "text": "Air rumah kena potong {sehari} pun, kita dah {pening}.",
+   "speech": [
+    0.13,
+    3.35
+   ],
+   "wf": [
+    4,
+    12,
+    24,
+    34,
+    47,
+    61,
+    69,
+    79,
+    87
+   ]
+  },
+  {
+   "id": 2,
+   "start": 108,
+   "text": "Nak mandi, nak masak, {semua susah}.",
+   "speech": [
+    3.72,
+    6.53
+   ],
+   "wf": [
+    4,
+    14,
+    30,
+    41,
+    57,
+    72
+   ]
+  },
+  {
+   "id": 3,
+   "start": 207,
+   "text": "Sekarang bayangkan, nak bina satu tamadun {tanpa air}.",
+   "speech": [
+    7.02,
+    10.81
+   ],
+   "wf": [
+    4,
+    18,
+    41,
+    51,
+    63,
+    75,
+    93,
+    108
+   ]
+  },
+  {
+   "id": 4,
+   "start": 337,
+   "text": "Cuba tengok {empat tamadun} awal dunia ni.",
+   "speech": [
+    11.35,
+    13.65
+   ],
+   "wf": [
+    3,
+    12,
+    24,
+    34,
+    48,
+    57,
+    67
+   ]
+  },
+  {
+   "id": 5,
+   "start": 419,
+   "text": "Mesir Purba, {Sungai Nil}.",
+   "speech": [
+    14.07,
+    15.75
+   ],
+   "wf": [
+    3,
+    16,
+    29,
+    44
+   ]
+  },
+  {
+   "id": 6,
+   "start": 481,
+   "text": "Mesopotamia, {Sungai Tigris} dan {Sungai Euphrates}.",
+   "speech": [
+    16.14,
+    19.14
+   ],
+   "wf": [
+    3,
+    26,
+    39,
+    53,
+    61,
+    74
+   ]
+  },
+  {
+   "id": 7,
+   "start": 588,
+   "text": "Indus, {Sungai Indus}.",
+   "speech": [
+    19.71,
+    21.21
+   ],
+   "wf": [
+    3,
+    18,
+    34
+   ]
+  },
+  {
+   "id": 8,
+   "start": 644,
+   "text": "Huang He, {Sungai Huang He}.",
+   "speech": [
+    21.58,
+    23.16
+   ],
+   "wf": [
+    3,
+    15,
+    21,
+    34,
+    45
+   ]
+  },
+  {
+   "id": 9,
+   "start": 705,
+   "text": "Perasan tak? Semuanya bermula di [lembah sungai].",
+   "speech": [
+    23.61,
+    26.81
+   ],
+   "wf": [
+    3,
+    13,
+    29,
+    47,
+    64,
+    70,
+    85
+   ]
+  },
+  {
+   "id": 10,
+   "start": 814,
+   "text": "Sungai bagi air untuk {minum} dan {bercucuk tanam}.",
+   "speech": [
+    27.27,
+    30.22
+   ],
+   "wf": [
+    4,
+    17,
+    27,
+    34,
+    46,
+    57,
+    65,
+    81
+   ]
+  },
+  {
+   "id": 11,
+   "start": 914,
+   "text": "Bagi makanan, macam {ikan}.",
+   "speech": [
+    30.57,
+    32.19
+   ],
+   "wf": [
+    3,
+    13,
+    29,
+    41
+   ]
+  },
+  {
+   "id": 12,
+   "start": 973,
+   "text": "Dan jadi laluan untuk {bergerak} dan {berdagang}.",
+   "speech": [
+    32.54,
+    35.1
+   ],
+   "wf": [
+    3,
+    10,
+    19,
+    31,
+    41,
+    56,
+    63
+   ]
+  },
+  {
+   "id": 13,
+   "start": 1063,
+   "text": "Di Mesir pula, banjir Sungai Nil bawa {lumpur subur} untuk pertanian.",
+   "speech": [
+    35.56,
+    40.03
+   ],
+   "wf": [
+    4,
+    10,
+    21,
+    39,
+    52,
+    66,
+    74,
+    83,
+    96,
+    108,
+    119
+   ]
+  },
+  {
+   "id": 14,
+   "start": 1211,
+   "text": "Jadi, bila nampak nama tamadun, {ingat sungainya}.",
+   "speech": [
+    40.48,
+    43.92
+   ],
+   "wf": [
+    3,
+    14,
+    25,
+    40,
+    50,
+    75,
+    87
+   ]
+  },
+  {
+   "id": 15,
+   "start": 1328,
+   "text": "Sekarang cuba jawab: tamadun mana yang ada dua sungai?",
+   "speech": [
+    44.39,
+    47.8
+   ],
+   "wf": [
+    4,
+    16,
+    23,
+    45,
+    59,
+    69,
+    78,
+    86,
+    93
+   ]
   }
+ ],
+ "cues": {
+  "drip1": 4,
+  "drip2": 26,
+  "tapStop": 34,
+  "chip1hari": 47,
+  "pening": 87,
+  "tileMandi": 122,
+  "tileMasak": 149,
+  "strike": 180,
+  "zoomB": 207,
+  "pyramid": 258,
+  "crumble": 300,
+  "four": 361,
+  "fourOut": 405,
+  "card1": 421,
+  "card2": 483,
+  "card3": 590,
+  "card4": 646,
+  "perasan": 708,
+  "lembah": 775,
+  "wipeF": 814,
+  "chipAir": 841,
+  "fish": 955,
+  "boat": 992,
+  "zoomG": 1063,
+  "flood": 1102,
+  "lumpur": 1146,
+  "sprout": 1182,
+  "wipeH": 1211,
+  "row1": 1221,
+  "row2": 1229,
+  "row3": 1237,
+  "row4": 1245,
+  "quiz": 1328,
+  "opt1": 1373,
+  "opt2": 1379,
+  "opt3": 1385,
+  "opt4": 1391,
+  "count3": 1442,
+  "beatStop": 749,
+  "recede": 1138,
+  "count2": 1468,
+  "count1": 1494,
+  "end": 1522
+ }
 }

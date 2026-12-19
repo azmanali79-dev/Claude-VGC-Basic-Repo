@@ -112,7 +112,8 @@ const parse = (text: string): Tok[] => {
 };
 
 // Sari kata text-led: perkataan masuk berperingkat, kata kunci dapat highlighter
-export const Caption: React.FC<{text: string; dur: number; variant: number; hlAt?: number}> = ({text, dur, variant, hlAt}) => {
+// wf = frame setiap perkataan disebut dalam VO (relatif kepada mula baris). Perkataan belum disebut dipapar ~35% (gaya karaoke).
+export const Caption: React.FC<{text: string; dur: number; variant: number; hlAt?: number; wf?: number[]}> = ({text, dur, variant, hlAt, wf}) => {
   const f = useCurrentFrame();
   const toks = parse(text);
   const exit = k(f, dur - 4, dur, 1, 0);
@@ -124,8 +125,9 @@ export const Caption: React.FC<{text: string; dur: number; variant: number; hlAt
     else groups.push({toks: [{...t, i}], hl: t.hl});
   });
   const word = (t: Tok & {i: number}) => {
-    const at = t.i * 2;
-    const o = vis(f, at, 5);
+    const at = t.i * 1.5;
+    const spoken = wf ? wf[t.i] - 2 : at;
+    const o = vis(f, at, 5) * (wf ? k(f, spoken, spoken + 3, 0.35, 1) : 1);
     const tr = variant % 2 === 0 ? `translateY(${k(f, at, at + 7, 26, 0, OUT)}px)` : `scale(${k(f, at, at + 7, 0.86, 1, BACK)})`;
     return (
       <span key={t.i} style={{display: 'inline-block', opacity: o, transform: tr, filter: `blur(${blurIn(f, at, 6) * 0.6}px)`, margin: '0 9px'}}>
@@ -144,13 +146,13 @@ export const Caption: React.FC<{text: string; dur: number; variant: number; hlAt
     >
       {groups.map((g, gi) => {
         if (!g.hl) return g.toks.map(word);
-        const start = hlAt ?? g.toks[g.toks.length - 1].i * 2 + 4;
+        const start = hlAt ?? (wf ? wf[g.toks[0].i] : g.toks[g.toks.length - 1].i * 2 + 4);
         const p = k(f, start, start + 7, 0, 1, OUT);
         const s = hlAt !== undefined ? punch(f, hlAt, 0.14) : 1;
         return (
           <span key={'g' + gi} style={{display: 'inline-block', margin: '0 9px', transform: `scale(${s})`}}>
             <Hl p={p}>
-              <span style={{display: 'inline-flex', gap: 18}}>{g.toks.map((t) => <span key={t.i} style={{display: 'inline-block', opacity: vis(f, t.i * 2, 5)}}>{t.w}</span>)}</span>
+              <span style={{display: 'inline-flex', gap: 18}}>{g.toks.map((t) => <span key={t.i} style={{display: 'inline-block', opacity: vis(f, t.i * 1.5, 5) * (wf ? k(f, wf[t.i] - 2, wf[t.i] + 1, 0.35, 1) : 1)}}>{t.w}</span>)}</span>
             </Hl>
           </span>
         );

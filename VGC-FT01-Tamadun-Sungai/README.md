@@ -8,6 +8,15 @@
 - Preview lama diarkib: `archive/VGC-FT01_TamadunSungai_preview_v1.mp4`
 - Audience: pelajar Tingkatan 1. Objektif: Awareness–Edutainment. Jenis: 100% motion, text-led (tiada VO)
 
+## v2 — dengan VO (PREVIEW, menunggu approval)
+- Preview: `preview/VGC-FT01_TamadunSungai_preview_v2_VO.mp4`, 51.6 s (1548 frame). Final v1 (text-led) tidak diubah.
+- VO: rakaman ElevenLabs "Aina – Soft, Friendly and Encouraging" yang diberi (`vo/vo_source.mp3`, 47.9 s). Tidak dipercepat, tidak dipotong. Diletak pada 0.10 s.
+- Sync: `scripts/align_vo.py` kesan 20 segmen ucapan (jeda >= 0.18 s) dan petakan ke 15 baris. Masa setiap perkataan **dianggar** ikut panjang aksara dalam segmen. ASR tidak dapat dijalankan (hos model disekat dalam sesi), jadi ketepatan wording VO dan masa per perkataan belum disahkan.
+- Sari kata gaya karaoke: perkataan belum disebut 35% opacity. Cue grafik dipasang pada perkataan (contoh "potong", "pening", "empat", "lembah", "banjir", "lumpur").
+- Audio: VO melalui HPF 80 Hz, EQ ringan, kompresi 3:1, ~-16 LUFS. Muzik di-duck -8 dB ikut envelope suara (median 15.1 dB di bawah suara), SFX -3 dB. Lag VO diproses lawan asal: 0 ms.
+- Master: -13.6 LUFS, true peak -3.3 dBTP, 0 frame hitam, tiada senyap > 0.35 s.
+- Timeline v1 disimpan: `archive/timeline_v1_textled.json`.
+
 ## Bahan yang digunakan
 | Bahan | Sumber | Guna |
 |---|---|---|
