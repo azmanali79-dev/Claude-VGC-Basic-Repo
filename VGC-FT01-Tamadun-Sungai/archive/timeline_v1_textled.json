@@ -1,0 +1,36 @@
+{
+  "fps": 30,
+  "total": 1024,
+  "bpm": 112.5,
+  "note": "Satu sumber masa untuk visual (Remotion) dan audio (scripts/audio.py). Semua start dalam frame @30fps, dikuantum ke grid 8 frame (separuh beat pada 112.5 BPM).",
+  "lines": [
+    {"id": 1,  "start": 0,   "text": "Air rumah kena potong {sehari} pun, kita dah {pening}."},
+    {"id": 2,  "start": 80,  "text": "Nak mandi, nak masak, {semua susah}."},
+    {"id": 3,  "start": 136, "text": "Sekarang bayangkan, nak bina satu tamadun {tanpa air}."},
+    {"id": 4,  "start": 208, "text": "Cuba tengok {empat tamadun} awal dunia ni."},
+    {"id": 5,  "start": 272, "text": "Mesir Purba, {Sungai Nil}."},
+    {"id": 6,  "start": 320, "text": "Mesopotamia, {Sungai Tigris} dan {Sungai Euphrates}."},
+    {"id": 7,  "start": 384, "text": "Indus, {Sungai Indus}."},
+    {"id": 8,  "start": 424, "text": "Huang He, {Sungai Huang He}."},
+    {"id": 9,  "start": 472, "text": "Perasan tak? Semuanya bermula di [lembah sungai]."},
+    {"id": 10, "start": 544, "text": "Sungai bagi air untuk {minum} dan {bercucuk tanam}."},
+    {"id": 11, "start": 616, "text": "Bagi makanan, macam {ikan}."},
+    {"id": 12, "start": 664, "text": "Dan jadi laluan untuk {bergerak} dan {berdagang}."},
+    {"id": 13, "start": 728, "text": "Di Mesir pula, banjir Sungai Nil bawa {lumpur subur} untuk pertanian."},
+    {"id": 14, "start": 816, "text": "Jadi, bila nampak nama tamadun, {ingat sungainya}."},
+    {"id": 15, "start": 880, "text": "Sekarang cuba jawab: tamadun mana yang ada dua sungai?"}
+  ],
+  "cues": {
+    "drip1": 4, "drip2": 26, "tapStop": 44, "chip1hari": 50, "pening": 64,
+    "tileMandi": 84, "tileMasak": 96, "strike": 116,
+    "zoomB": 136, "pyramid": 150, "crumble": 182,
+    "four": 212, "slots": 240, "fourOut": 258,
+    "card1": 274, "card2": 322, "card3": 386, "card4": 426,
+    "beatStop": 464, "perasan": 476, "lembah": 500,
+    "wipeF": 544, "chipAir": 556, "fish": 622, "boat": 670,
+    "zoomG": 728, "flood": 744, "recede": 770, "lumpur": 778, "sprout": 794,
+    "wipeH": 816, "row1": 826, "row2": 834, "row3": 842, "row4": 850,
+    "quiz": 880, "opt1": 900, "opt2": 906, "opt3": 912, "opt4": 918,
+    "count3": 922, "count2": 944, "count1": 966, "end": 994
+  }
+}

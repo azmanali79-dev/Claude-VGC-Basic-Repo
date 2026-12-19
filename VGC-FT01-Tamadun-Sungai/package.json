@@ -1,0 +1,17 @@
+{
+  "name": "vgc-ft01-tamadun-sungai",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render src/index.ts TamadunSungai out/video_muted.mp4"
+  },
+  "dependencies": {
+    "@fontsource/kalam": "^5.3.1",
+    "@fontsource/baloo-2": "^5.0.0",
+    "@fontsource/nunito": "^5.0.0",
+    "@remotion/cli": "4.0.290",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.290"
+  }
+}
