@@ -1,0 +1,7 @@
+node_modules/
+.venv/
+out/*
+!out/VGC-FT01_TamadunSungai_preview_v1.mp4
+audio/*.wav
+qc/stills/
+reference/slide_rujukan_peta_minda.png
